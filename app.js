@@ -40,8 +40,9 @@ function setPath(path, val) {
 }
 
 // changes: { 'items/abc/who': 'dd', 'items/xyz': null }
-async function save(changes) {
+async function save(changes, quiet) {
   for (const [p, v] of Object.entries(changes)) setPath(p, v);
+  react(true, quiet);
   render();
   if (!DB) { mem.set('party-local', JSON.stringify(state)); return; }
   try {
@@ -64,6 +65,7 @@ function connect() {
     else setPath(path, data);
     live = true;
     if (!state.created) { $('#dRoom').open || $('#dRoom').showModal(); return; }
+    react(false);
     render();
     askWho();
   };
@@ -80,8 +82,8 @@ function freshParty() {
 function start() {
   if (!DB) {
     try { state = JSON.parse(mem.get('party-local')) || freshParty(); } catch { state = freshParty(); }
-    addEventListener('storage', e => { if (e.key === 'party-local' && e.newValue) { state = JSON.parse(e.newValue); render(); } });
-    render(); askWho();
+    addEventListener('storage', e => { if (e.key === 'party-local' && e.newValue) { state = JSON.parse(e.newValue); react(false); render(); } });
+    react(false); render(); askWho();
     return;
   }
   const code = (location.hash.match(/^#([a-z0-9]{20})$/) || [])[1] || mem.get('party-room');
@@ -215,7 +217,7 @@ function renderCrew(items) {
 }
 
 let lastSay = '';
-function renderZordon(items) {
+function renderHost(items) {
   const free = items.filter(i => !i.have && !ranger(i.who)).length;
   const ready = list('menu').filter(d => dishState(d, items) === 'have').length;
   const blocked = {}; // name on list -> how many menu entries wait for it
@@ -226,15 +228,17 @@ function renderZordon(items) {
   const top = Object.entries(blocked).sort((a, b) => b[1] - a[1])[0];
   const buying = items.some(i => !i.have);
   const say = !state.created ? 'Nawiązuję łączność…'
+    : cheer ? cheer
     : free ? `Rangersi! ${plural(free, 'rzecz czeka', 'rzeczy czekają', 'rzeczy czeka')} na ochotnika.`
     : buying ? 'Rangersi! Wszystko rozdzielone. Teraz do sklepu.' : 'Rangersi! Lodówka pełna. Niech moc będzie z wami.';
   $('#say').textContent = say;
   $('#saySub').textContent = !state.created ? '' : `Z tego, co już mamy, zrobimy ${plural(ready, 'pozycję', 'pozycje', 'pozycji')} z menu.`
     + (top ? ` Na liście nie ma: ${top[0]}. Czeka na to ${plural(top[1], 'pozycja', 'pozycje', 'pozycji')}.` : '');
-  $('#sayAct').innerHTML = top ? `<button data-act="addNamed" data-name="${esc(top[0])}" data-k="z">Dodaj do zakupów: ${esc(top[0])}</button>` : '';
+  $('#sayAct').innerHTML = (top ? `<button data-act="addNamed" data-name="${esc(top[0])}" data-k="z">Dodaj do zakupów: ${esc(top[0])}</button>` : '')
+    + (state.created ? `<button class="alt" data-act="call" data-k="call">Wezwij maszyny</button><button class="alt" data-act="sound" data-k="sound" aria-pressed="${soundOn()}">Dźwięk: ${soundOn() ? 'wł.' : 'wył.'}</button>` : '');
   if (say !== lastSay) {
     lastSay = say;
-    const z = $('#zordon'); z.classList.remove('speaking'); void z.getBoundingClientRect(); z.classList.add('speaking');
+    const z = $('#host'); z.classList.remove('speaking'); void z.getBoundingClientRect(); z.classList.add('speaking');
   }
 }
 
@@ -253,7 +257,7 @@ function render() {
   document.documentElement.style.setProperty('--me-ink', ink);
   $('#meBtn').innerHTML = `${helm(r?.color)}<span>${r ? esc(r.nick) : 'Kim jesteś?'}</span>`;
   $('#meBtn').setAttribute('aria-label', r ? `Jesteś: ${r.nick}. Zmień` : 'Kim jesteś?');
-  renderNet(); renderZordon(items); renderList(items); renderMenu(items); renderCrew(items);
+  renderNet(); renderHost(items); renderList(items); renderMenu(items); renderCrew(items);
   for (const t of ['list', 'menu', 'crew']) {
     $(`#p-${t}`).hidden = t !== tab;
     $(`#tab-${t}`).setAttribute('aria-selected', t === tab);
@@ -270,7 +274,7 @@ function toast(text, undo) {
   if (undo) {
     const b = document.createElement('button');
     b.textContent = 'Cofnij';
-    b.onclick = () => { t.textContent = ''; save(undo); };
+    b.onclick = () => { t.textContent = ''; save(undo, true); };
     t.append(b);
   }
   clearTimeout(toastTimer);
@@ -435,4 +439,3 @@ const now = new Date(), eve = new Date(now.getFullYear(), 11, 31);
 const days = Math.round((eve - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
 $('#count').textContent = days === 0 ? 'To dziś!' : days <= 60 ? `Do imprezy ${plural(days, 'dzień', 'dni', 'dni')}` : '';
 
-start();

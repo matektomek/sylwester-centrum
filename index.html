@@ -10,41 +10,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
 <header class="base">
   <div class="base-in">
     <div class="tube" aria-hidden="true">
-      <svg viewBox="0 0 200 230" id="zordon">
-        <defs>
-          <radialGradient id="skin" cx=".5" cy=".42" r=".6">
-            <stop offset="0" stop-color="#f2ffff"/><stop offset=".45" stop-color="#9fe3f5"/>
-            <stop offset=".8" stop-color="#3d9ccb"/><stop offset="1" stop-color="#1d5f96" stop-opacity=".2"/>
-          </radialGradient>
-          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter>
-          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
-        </defs>
+      <svg viewBox="0 0 200 230" id="host">
         <g class="head">
-          <ellipse cx="100" cy="112" rx="66" ry="86" fill="#58c8ee" opacity=".5" filter="url(#glow)"/>
-          <path d="M100 26C58 26 42 62 45 102c-7-1-8 14-3 25 3 7 6 9 9 8 7 32 25 62 49 66 24-4 42-34 49-66 3 1 6-1 9-8 5-11 4-26-3-25 3-40-13-76-55-76z" fill="url(#skin)"/>
-          <g filter="url(#soft)" fill="#0f4a78">
-            <path d="M58 101c10-9 25-9 35 0-4 14-28 17-35 0zM142 101c-10-9-25-9-35 0 4 14 28 17 35 0z" opacity=".85"/>
-            <path d="M96 100c-1 16-7 28-10 35 4 6 10 7 14 7s10-1 14-7c-3-7-9-19-10-35 1 16 1 25-4 29-5-4-5-13-4-29z" opacity=".5"/>
-            <path d="M57 128c4 18 11 32 21 43-3-16-9-32-21-43zM143 128c-4 18-11 32-21 43 3-16 9-32 21-43z" opacity=".5"/>
-            <path d="M72 62c16-7 40-7 56 0-16-3-40-3-56 0zM70 74c18-6 42-6 60 0-18-2-42-2-60 0z" opacity=".28"/>
+          <circle cx="100" cy="118" r="66" fill="#ff8f7a" stroke="#141a26" stroke-width="5"/>
+          <path d="M52 100c6-20 20-32 38-36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+          <circle cx="62" cy="140" r="9" fill="#ff5f6d" opacity=".6"/><circle cx="138" cy="140" r="9" fill="#ff5f6d" opacity=".6"/>
+          <g class="cap"><path d="M56 70c8-34 80-34 88 0-24-9-64-9-88 0z" fill="#6d3bb8" stroke="#141a26" stroke-width="5" stroke-linejoin="round"/><path d="M50 74c26-12 74-12 100 0-28 9-72 9-100 0z" fill="#141a26"/><path d="M100 44l8 10-8 10-8-10z" fill="#ffd84a"/></g>
+          <g class="calm"><circle cx="80" cy="112" r="13" fill="#fff" stroke="#141a26" stroke-width="4"/><circle cx="120" cy="112" r="13" fill="#fff" stroke="#141a26" stroke-width="4"/><circle cx="82" cy="113" r="5" fill="#141a26"/><circle cx="118" cy="113" r="5" fill="#141a26"/></g>
+          <ellipse class="mouth calm" cx="100" cy="150" rx="13" ry="5" fill="#141a26"/>
+          <g class="joy">
+            <path d="M68 114c5-13 19-13 24 0M108 114c5-13 19-13 24 0" fill="none" stroke="#141a26" stroke-width="6" stroke-linecap="round"/>
+            <path d="M72 136c18 6 38 6 56 0-3 24-15 32-28 32s-25-8-28-32z" fill="#141a26" stroke-linejoin="round"/>
+            <path d="M84 158c9-7 23-7 32 0-9 9-23 9-32 0z" fill="#ff5f6d"/>
           </g>
-          <path d="M55 93c11-10 28-10 39-1l-2 6c-11-7-24-7-36 0zM145 93c-11-10-28-10-39-1l2 6c11-7 24-7 36 0z" fill="#e9fdff" opacity=".9"/>
-          <g fill="#fff"><ellipse cx="77" cy="104" rx="8" ry="4"/><ellipse cx="123" cy="104" rx="8" ry="4"/></g>
-          <g fill="#0b3355"><circle cx="77" cy="104" r="3.2"/><circle cx="123" cy="104" r="3.2"/></g>
-          <path d="M78 156c8-6 16-7 22-4 6-3 14-2 22 4-7 13-37 13-44 0z" fill="#d6f7ff" opacity=".75"/>
-          <ellipse class="mouth" cx="100" cy="157" rx="15" ry="4" fill="#0b3355"/>
+          <g class="mane"><circle cx="44" cy="66" r="20" fill="#ffc21a" stroke="#a35a00" stroke-width="4"/><circle cx="62" cy="42" r="22" fill="#ffc21a" stroke="#a35a00" stroke-width="4"/><circle cx="88" cy="26" r="24" fill="#ffc21a" stroke="#a35a00" stroke-width="4"/><circle cx="116" cy="26" r="24" fill="#ffc21a" stroke="#a35a00" stroke-width="4"/><circle cx="140" cy="42" r="22" fill="#ffc21a" stroke="#a35a00" stroke-width="4"/><circle cx="157" cy="66" r="20" fill="#ffc21a" stroke="#a35a00" stroke-width="4"/><circle cx="74" cy="60" r="20" fill="#ffc21a" stroke="#a35a00" stroke-width="4"/><circle cx="100" cy="48" r="24" fill="#ffc21a" stroke="#a35a00" stroke-width="4"/><circle cx="128" cy="60" r="20" fill="#ffc21a" stroke="#a35a00" stroke-width="4"/><circle cx="44" cy="66" r="17" fill="#ffd23f"/><path d="M35 63a10 10 0 0 1 9-8" fill="none" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="42" r="19" fill="#ffd23f"/><path d="M53 39a10 10 0 0 1 9-8" fill="none" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="26" r="21" fill="#ffd23f"/><path d="M79 23a10 10 0 0 1 9-8" fill="none" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/><circle cx="116" cy="26" r="21" fill="#ffd23f"/><path d="M107 23a10 10 0 0 1 9-8" fill="none" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/><circle cx="140" cy="42" r="19" fill="#ffd23f"/><path d="M131 39a10 10 0 0 1 9-8" fill="none" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/><circle cx="157" cy="66" r="17" fill="#ffd23f"/><path d="M148 63a10 10 0 0 1 9-8" fill="none" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="60" r="17" fill="#ffd23f"/><path d="M65 57a10 10 0 0 1 9-8" fill="none" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="48" r="21" fill="#ffd23f"/><path d="M91 45a10 10 0 0 1 9-8" fill="none" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/><circle cx="128" cy="60" r="17" fill="#ffd23f"/><path d="M119 57a10 10 0 0 1 9-8" fill="none" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/></g>
         </g>
+        <g class="stars" fill="#fff"><path d="M18 60l7 11-7 11-7-11z"/><path d="M184 48l7 11-7 11-7-11z"/><path d="M16 176l7 11-7 11-7-11z"/><path d="M184 180l7 11-7 11-7-11z"/></g>
       </svg>
     </div>
     <div class="talk">
-      <p class="where"><span>Sylwester, Centrum Dowodzenia</span> <span id="count"></span></p>
+      <p class="where"><span>Komandor Bąbel, Centrum Dowodzenia</span> <span id="count"></span></p>
       <h1 id="say" aria-live="polite"></h1>
       <p id="saySub"></p>
       <div id="sayAct"></div>
@@ -141,10 +133,12 @@
 </dialog>
 
 <div id="toast" role="status"></div>
+<div id="show" role="status" hidden></div>
 <div id="morph" aria-hidden="true"></div>
 
-<script src="config.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=2"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="fun.js?v=2"></script>
 </body>
 </html>

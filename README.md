@@ -29,5 +29,6 @@ GitHub Pages hosts the page. A free Firebase Realtime Database holds the shared 
 
 - The code at the end of the link is the key. Anyone with the full link can read and change everything, and nicknames have no passwords. Do not post the full link publicly or commit it to the repository.
 - The address without the code only works on devices that opened the full link before.
+- `fun.js` holds the animations, the robot and the sounds; the thresholds are at the top.
 - `data.js` holds the starting list, including nicknames, and is visible in a public repository. It is only read when a new party is created; later changes are made in the app.
 - With an empty `config.js` the page runs in demo mode and saves on one device only.
