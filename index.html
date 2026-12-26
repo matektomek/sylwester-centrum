@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Sylwester: Centrum Dowodzenia</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 1l11 15-11 15L5 16z' fill='%23d91e2e'/><path d='M16 9l5 7-5 7-5-7z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="base">
+  <div class="base-in">
+    <div class="tube" aria-hidden="true">
+      <svg viewBox="0 0 200 230" id="zordon">
+        <defs>
+          <radialGradient id="skin" cx=".5" cy=".42" r=".6">
+            <stop offset="0" stop-color="#f2ffff"/><stop offset=".45" stop-color="#9fe3f5"/>
+            <stop offset=".8" stop-color="#3d9ccb"/><stop offset="1" stop-color="#1d5f96" stop-opacity=".2"/>
+          </radialGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter>
+          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+        </defs>
+        <g class="head">
+          <ellipse cx="100" cy="112" rx="66" ry="86" fill="#58c8ee" opacity=".5" filter="url(#glow)"/>
+          <path d="M100 26C58 26 42 62 45 102c-7-1-8 14-3 25 3 7 6 9 9 8 7 32 25 62 49 66 24-4 42-34 49-66 3 1 6-1 9-8 5-11 4-26-3-25 3-40-13-76-55-76z" fill="url(#skin)"/>
+          <g filter="url(#soft)" fill="#0f4a78">
+            <path d="M58 101c10-9 25-9 35 0-4 14-28 17-35 0zM142 101c-10-9-25-9-35 0 4 14 28 17 35 0z" opacity=".85"/>
+            <path d="M96 100c-1 16-7 28-10 35 4 6 10 7 14 7s10-1 14-7c-3-7-9-19-10-35 1 16 1 25-4 29-5-4-5-13-4-29z" opacity=".5"/>
+            <path d="M57 128c4 18 11 32 21 43-3-16-9-32-21-43zM143 128c-4 18-11 32-21 43 3-16 9-32 21-43z" opacity=".5"/>
+            <path d="M72 62c16-7 40-7 56 0-16-3-40-3-56 0zM70 74c18-6 42-6 60 0-18-2-42-2-60 0z" opacity=".28"/>
+          </g>
+          <path d="M55 93c11-10 28-10 39-1l-2 6c-11-7-24-7-36 0zM145 93c-11-10-28-10-39-1l2 6c11-7 24-7 36 0z" fill="#e9fdff" opacity=".9"/>
+          <g fill="#fff"><ellipse cx="77" cy="104" rx="8" ry="4"/><ellipse cx="123" cy="104" rx="8" ry="4"/></g>
+          <g fill="#0b3355"><circle cx="77" cy="104" r="3.2"/><circle cx="123" cy="104" r="3.2"/></g>
+          <path d="M78 156c8-6 16-7 22-4 6-3 14-2 22 4-7 13-37 13-44 0z" fill="#d6f7ff" opacity=".75"/>
+          <ellipse class="mouth" cx="100" cy="157" rx="15" ry="4" fill="#0b3355"/>
+        </g>
+      </svg>
+    </div>
+    <div class="talk">
+      <p class="where"><span>Sylwester, Centrum Dowodzenia</span> <span id="count"></span></p>
+      <h1 id="say" aria-live="polite"></h1>
+      <p id="saySub"></p>
+      <div id="sayAct"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Główne">
+  <div class="bar-in">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-list" aria-controls="p-list" data-tab="list">Zakupy</button>
+      <button role="tab" id="tab-menu" aria-controls="p-menu" data-tab="menu">Menu</button>
+      <button role="tab" id="tab-crew" aria-controls="p-crew" data-tab="crew">Ekipa</button>
+    </div>
+    <button id="meBtn" class="me" data-act="who"></button>
+  </div>
+</nav>
+
+<main>
+  <p id="net" role="status"></p>
+
+  <section id="p-list" role="tabpanel" aria-labelledby="tab-list">
+    <form id="addItem" class="add" autocomplete="off">
+      <label class="grow">Co<input name="name" required maxlength="80" placeholder="np. Lód"></label>
+      <label class="qty">Ile<input name="qty" maxlength="30" placeholder="np. 4 worki"></label>
+      <label>Dział<select name="cat"></select></label>
+      <button class="go">Dodaj do zakupów</button>
+    </form>
+    <div class="chips" id="listFilter" role="group" aria-label="Filtr zakupów"></div>
+    <div class="cols">
+      <div><h2>Do kupienia <b id="nBuy"></b></h2><div id="buy"></div></div>
+      <div><h2>Już mamy <b id="nHave"></b></h2><div id="have"></div></div>
+    </div>
+  </section>
+
+  <section id="p-menu" role="tabpanel" aria-labelledby="tab-menu" hidden>
+    <div class="menu-top">
+      <div class="chips" id="menuFilter" role="group" aria-label="Filtr menu"></div>
+      <button class="go" data-act="newMenu">Dodaj drinka lub danie</button>
+    </div>
+    <div id="menu"></div>
+  </section>
+
+  <section id="p-crew" role="tabpanel" aria-labelledby="tab-crew" hidden>
+    <div class="menu-top">
+      <h2>Ekipa <b id="nCrew"></b></h2>
+      <button class="go" data-act="invite" id="invite">Kopiuj link dla ekipy</button>
+    </div>
+    <div id="crew"></div>
+  </section>
+</main>
+
+<dialog id="dWho" aria-labelledby="hWho">
+  <h2 id="hWho">Kim jesteś?</h2>
+  <div id="whoList" class="who-list"></div>
+  <form id="fWho" autocomplete="off">
+    <h3 id="hNew">Nowy w ekipie</h3>
+    <input type="hidden" name="id">
+    <label>Ksywka<input name="nick" required maxlength="20"></label>
+    <fieldset><legend>Kolor</legend><div id="colors" class="colors"></div></fieldset>
+    <div class="row"><button class="go">Morfujemy!</button><button type="button" data-act="close">Zamknij</button></div>
+  </form>
+</dialog>
+
+<dialog id="dItem" aria-labelledby="hItem">
+  <h2 id="hItem">Popraw pozycję</h2>
+  <form id="fItem" autocomplete="off">
+    <input type="hidden" name="id">
+    <label>Co<input name="name" required maxlength="80"></label>
+    <label>Ile<input name="qty" maxlength="30"></label>
+    <label>Dział<select name="cat"></select></label>
+    <label>Uwagi<input name="note" maxlength="160"></label>
+    <div class="row"><button class="go">Zapisz</button><button type="button" data-act="close">Zamknij</button></div>
+  </form>
+</dialog>
+
+<dialog id="dMenu" aria-labelledby="hMenu">
+  <h2 id="hMenu">Nowa pozycja w menu</h2>
+  <form id="fMenu" autocomplete="off">
+    <input type="hidden" name="id">
+    <label>Nazwa<input name="name" required maxlength="60"></label>
+    <label>Rodzaj<select name="type"><option value="drink">Drink</option><option value="food">Jedzenie</option></select></label>
+    <label>Składniki, każdy w nowej linii<textarea name="ing" rows="6" required maxlength="1200" placeholder="60 ml tequila&#10;sok z limonki&#10;grenadyna (opcjonalnie)"></textarea></label>
+    <label>Uwagi<input name="note" maxlength="160"></label>
+    <div class="row"><button class="go">Zapisz</button><button type="button" data-act="close">Zamknij</button></div>
+  </form>
+</dialog>
+
+<dialog id="dRoom" aria-labelledby="hRoom">
+  <h2 id="hRoom">Brakuje kodu imprezy</h2>
+  <p>Ktoś z ekipy ma pełny link z kodem na końcu. Poproś o niego i otwórz go tutaj.</p>
+  <p>Jeśli to Ty organizujesz, załóż nową imprezę z listą z dokumentu.</p>
+  <div class="row"><button class="go" data-act="newRoom">Załóż nową imprezę</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<div id="morph" aria-hidden="true"></div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

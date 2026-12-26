@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "$room.matches(/^[a-z0-9]{20}$/)",
+        ".write": "$room.matches(/^[a-z0-9]{20}$/)"
+      }
+    }
+  }
+}
