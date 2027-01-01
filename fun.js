@@ -122,6 +122,7 @@ const recent = new Map(); // what happened -> when, so toggling one item cannot 
 
 // mine: this device made the change, so sound is welcome. quiet: undo and similar, no show.
 function react(mine, quiet) {
+  if (PARTY_OVER) return;
   const items = list('items'), who = new Map(items.map(i => [i.id, ranger(i.who) ? i.who : null]));
   const free = items.filter(i => !i.have && !who.get(i.id)).length;
   const before = seen;

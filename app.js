@@ -7,7 +7,7 @@ const COLORS = {
   silver: ['Srebrny', '#aab4c0', '#141a26'],
 };
 const CATS = { alko: 'Alko', napoje: 'Napoje i dodatki', jedzenie: 'Jedzenie', inne: 'Inne' };
-const STATUS = { have: 'Robimy!', buy: 'Czeka na zakupy', none: 'Brakuje' };
+const STATUS = PARTY_OVER ? { have: 'Było wszystko', buy: 'Nieodhaczone', none: 'Brakowało' } : { have: 'Robimy!', buy: 'Czeka na zakupy', none: 'Brakuje' };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -41,6 +41,7 @@ function setPath(path, val) {
 
 // changes: { 'items/abc/who': 'dd', 'items/xyz': null }
 async function save(changes, quiet) {
+  if (PARTY_OVER) return;
   for (const [p, v] of Object.entries(changes)) setPath(p, v);
   react(true, quiet);
   render();
@@ -143,19 +144,21 @@ const me = () => mem.get('party-me');
 
 const whoSelect = (kind, x, none) => {
   const r = ranger(x.who), mine = me();
+  if (PARTY_OVER) return `<div class="who">${r ? `${helm(r.color)}<span>${esc(r.nick)}</span>` : ''}</div>`;
   const opts = list('rangers').sort((a, b) => (b.id === mine) - (a.id === mine));
   const lead = kind === 'items' && !r && !x.have
     ? `<button data-act="claim" data-id="${esc(x.id)}" data-k="c-${esc(x.id)}" aria-label="Biorę: ${esc(x.name)}">Biorę</button>` : helm(r?.color);
   return `<div class="who">${lead}<select data-assign="${kind}" data-id="${esc(x.id)}" data-k="w-${esc(x.id)}" aria-label="Kto: ${esc(x.name)}">
     <option value="">${none}</option>${opts.map(o => `<option value="${esc(o.id)}"${o.id === x.who ? ' selected' : ''}>${esc(o.nick)}${o.id === mine ? ' (ja)' : ''}</option>`).join('')}</select></div>`;
 };
-const btn = (act, id, name, label) =>
+const btn = (act, id, name, label) => PARTY_OVER ? '' :
   `<button class="icon" data-act="${act}" data-id="${esc(id)}" data-k="${act}-${esc(id)}" aria-label="${label}: ${esc(name)}" title="${label}">${icon(act.startsWith('del') ? 'del' : 'edit')}</button>`;
 
 const itemRow = x => {
   const label = x.have ? 'Skończyło się, wróć na zakupy' : 'Kupione';
   return `<li class="${x.have ? 'done' : ''}">
-    <button class="tick" data-act="tick" data-id="${esc(x.id)}" data-k="t-${esc(x.id)}" aria-label="${label}: ${esc(x.name)}" title="${label}">${icon('tick')}</button>
+    ${PARTY_OVER ? `<span class="tick" aria-hidden="true">${icon('tick')}</span>`
+      : `<button class="tick" data-act="tick" data-id="${esc(x.id)}" data-k="t-${esc(x.id)}" aria-label="${label}: ${esc(x.name)}" title="${label}">${icon('tick')}</button>`}
     <div class="nm">${esc(x.name)}${x.qty ? `<i>${esc(x.qty)}</i>` : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}</div>
     ${whoSelect('items', x, 'nikt')}
     <div class="icons">${btn('editItem', x.id, x.name, 'Popraw')}${btn('delItem', x.id, x.name, 'Usuń')}</div></li>`;
@@ -172,6 +175,7 @@ const grouped = (rows, empty) => Object.entries(CATS).map(([c, t]) => {
 function renderList(items) {
   const free = x => !ranger(x.who), mine = x => x.who && x.who === me();
   const pick = { all: () => true, free, mine }[listFilter];
+  if (PARTY_OVER) { $('#hBuy').textContent = 'Nieodhaczone'; $('#hHave').textContent = 'Mieliśmy'; }
   const buy = items.filter(x => !x.have), have = items.filter(x => x.have);
   chips('#listFilter', listFilter, [['all', 'Wszystko'], ['free', `Do wzięcia (${buy.filter(free).length})`], ['mine', `Moje (${buy.filter(mine).length})`]]);
   $('#nBuy').textContent = buy.length; $('#nHave').textContent = have.length;
@@ -187,8 +191,9 @@ function renderMenu(items) {
     ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}
     <ul>${(d.ing || []).map((g, i) => {
       const { st, hit } = ingState(g, items);
-      const txt = st === 'have' ? 'mamy' : st === 'buy' ? (ranger(hit.who) ? `kupuje ${esc(ranger(hit.who).nick)}` : 'nikt nie wziął') : '';
-      return `<li><span>${esc(g)}</span><span class="s-${st}">${st === 'none'
+      const txt = PARTY_OVER ? { have: 'było', buy: ranger(hit?.who) ? esc(ranger(hit.who).nick) : 'nieodhaczone', none: 'brakowało' }[st]
+        : st === 'have' ? 'mamy' : st === 'buy' ? (ranger(hit.who) ? `kupuje ${esc(ranger(hit.who).nick)}` : 'nikt nie wziął') : '';
+      return `<li><span>${esc(g)}</span><span class="s-${st}">${st === 'none' && !PARTY_OVER
         ? `<button data-act="addIng" data-id="${esc(d.id)}" data-i="${i}" data-k="g-${esc(d.id)}-${i}" aria-label="Dodaj do zakupów: ${esc(g)}">Dodaj do zakupów</button>` : txt}</span></li>`;
     }).join('')}</ul>
     <footer>${whoSelect('menu', d, 'kto robi?')}<div class="icons">${btn('editMenu', d.id, d.name, 'Popraw')}${btn('delMenu', d.id, d.name, 'Usuń')}</div></footer></article>`;
@@ -210,14 +215,19 @@ function renderCrew(items) {
     const names = xs => xs.map(x => esc(x.name)).join(', ') || 'nic';
     const own = items.filter(i => i.who === r.id), makes = dishes.filter(d => d.who === r.id);
     return `<article class="ranger">${helm(r.color)}<div><h3>${esc(r.nick)}${r.id === me() ? ' (ja)' : ''}</h3>
-      <p><b>Kupuje:</b> ${names(own.filter(i => !i.have))}</p><p><b>Ma u siebie:</b> ${names(own.filter(i => i.have))}</p>
-      ${makes.length ? `<p><b>Robi:</b> ${names(makes)}</p>` : ''}</div>
+      <p><b>${PARTY_OVER ? 'Nieodhaczone:' : 'Kupuje:'}</b> ${names(own.filter(i => !i.have))}</p><p><b>${PARTY_OVER ? 'Na imprezę:' : 'Ma u siebie:'}</b> ${names(own.filter(i => i.have))}</p>
+      ${makes.length ? `<p><b>${PARTY_OVER ? 'Drinki i dania:' : 'Robi:'}</b> ${names(makes)}</p>` : ''}</div>
       <div class="row">${btn('editRanger', r.id, r.nick, 'Popraw')}${btn('delRanger', r.id, r.nick, 'Usuń')}</div></article>`;
   }).join('') || '<p class="empty">Nikogo tu jeszcze nie ma.</p>';
 }
 
 let lastSay = '';
 function renderHost(items) {
+  if (PARTY_OVER) {
+    $('#say').textContent = 'Impreza skończona. Komandor śpi.';
+    $('#saySub').textContent = 'Kieliszek pusty, misja wykonana. Lista, menu i ekipa zostają na pamiątkę, ale nic już tu nie zmienisz.';
+    return;
+  }
   const free = items.filter(i => !i.have && !ranger(i.who)).length;
   const ready = list('menu').filter(d => dishState(d, items) === 'have').length;
   const blocked = {}; // name on list -> how many menu entries wait for it
@@ -300,7 +310,7 @@ function remove(kind, id) {
 }
 
 let asked = false;
-function askWho() { if (!asked && !ranger(me())) { asked = true; openWho(); } }
+function askWho() { if (!PARTY_OVER && !asked && !ranger(me())) { asked = true; openWho(); } }
 
 function openWho(editId) {
   const f = $('#fWho'), r = editId && ranger(editId), rs = list('rangers');
@@ -437,5 +447,5 @@ for (const s of document.querySelectorAll('select[name=cat]')) s.innerHTML = Obj
 
 const now = new Date(), eve = new Date(now.getFullYear(), 11, 31);
 const days = Math.round((eve - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-$('#count').textContent = days === 0 ? 'To dziś!' : days <= 60 ? `Do imprezy ${plural(days, 'dzień', 'dni', 'dni')}` : '';
+$('#count').textContent = PARTY_OVER ? '' : days === 0 ? 'To dziś!' : days <= 60 ? `Do imprezy ${plural(days, 'dzień', 'dni', 'dni')}` : '';
 

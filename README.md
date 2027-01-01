@@ -3,6 +3,15 @@
 A shared party page: shopping list, menu with ingredient status, and who brings what.
 GitHub Pages hosts the page. A free Firebase Realtime Database holds the shared data, because GitHub Pages cannot save anything.
 
+## Status: the party is over
+
+The page is read-only. Two switches do that:
+
+- `database.rules.json` has `".write": false`, so the database refuses every change. This is the real lock.
+- `PARTY_OVER = true` in `config.js` hides the controls and puts the host to sleep.
+
+To use it again, set `PARTY_OVER` to `false`, set `".write"` to `"$room.matches(/^[a-z0-9]{20}$/)"`, and publish the rules in Firebase.
+
 ## Go live
 
 ### 1. Database (Firebase)
